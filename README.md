@@ -1,5 +1,8 @@
 # action_mailer.cr
 
+[![CI](https://github.com/OrelSokolov/action_mailer.cr/actions/workflows/ci.yml/badge.svg)](https://github.com/OrelSokolov/action_mailer.cr/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/OrelSokolov/action_mailer.cr)](https://github.com/OrelSokolov/action_mailer.cr/releases)
+
 A Crystal port of Rails **ActionMailer 8.1.4** — mailer DSL, MIME
 message assembly, SMTP/sendmail/file/test delivery, `deliver_later`
 via ActiveJob, parameterized mailers and previews. Namespace
