@@ -49,7 +49,7 @@ jobs:
       # Release compile of the shard: full type check + native link on
       # every platform (the shard is a library, so there is no binary
       # to publish; this only proves it builds end to end).
-      - run: crystal build --release --no-debug -o bin/action_mailer_cr src/action_mailer_cr.cr
+      - run: crystal build --release --no-debug -o "$RUNNER_TEMP/action_mailer_cr" src/action_mailer_cr.cr
 
   format:
     name: Format

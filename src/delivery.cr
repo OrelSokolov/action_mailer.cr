@@ -44,9 +44,9 @@ module ActionMailer
       def deliver!(mail : Mail::Message) : Nil
         address = settings["address"]?.as?(String) || "localhost"
         port = case p = settings["port"]?
-               when Int32 then p
+               when Int32  then p
                when String then p.to_i
-               else 25
+               else             25
                end
         SmtpClient.new(address, port).send(mail)
       end
@@ -86,8 +86,7 @@ module ActionMailer
     # Base.add_delivery_method :smtp, DeliveryMethod::Smtp,
     #   {"address" => "localhost", "port" => 25}
     def self.add_delivery_method(symbol : Symbol, klass : DeliveryMethod.class,
-                                 default_settings : DeliveryMethod::Settings =
-                                   DeliveryMethod::Settings.new) : Nil
+                                 default_settings : DeliveryMethod::Settings = DeliveryMethod::Settings.new) : Nil
       @@delivery_methods[symbol] = klass
       @@delivery_settings[symbol] = default_settings
     end

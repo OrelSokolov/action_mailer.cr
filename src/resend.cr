@@ -27,12 +27,12 @@ module ActionMailer
     def deliver!(mail : Mail::Message) : Nil
       response = HTTP::Client.new(self.class.host, self.class.port,
         tls: self.class.scheme == "https").post(
-          "/emails",
-          headers: HTTP::Headers{
-            "Authorization" => "Bearer #{api_key}",
-            "Content-Type"  => "application/json",
-          },
-          body: build_payload(mail))
+        "/emails",
+        headers: HTTP::Headers{
+          "Authorization" => "Bearer #{api_key}",
+          "Content-Type"  => "application/json",
+        },
+        body: build_payload(mail))
       unless response.success?
         raise DeliveryError.new("Resend API error: #{response.status_code} #{response.body}")
       end

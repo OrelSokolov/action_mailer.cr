@@ -107,10 +107,10 @@ CASES = {
   "del_last_to"         => -> { ActionMailer::Base.deliveries.last.to.inspect },
   "del_now_returns"     => -> { PLAIN.deliver_now.class.name },
   # --- multipart ---
-  "mp_multipart"    => -> { FANCY.message.multipart?.to_s },
-  "mp_parts"        => -> { FANCY.message.parts.map(&.content_type).inspect },
-  "mp_part_bodies"  => -> { FANCY.message.parts.map(&.decoded).inspect },
-  "mp_top_ct"       => -> { FANCY.message.mime_type },
+  "mp_multipart"   => -> { FANCY.message.multipart?.to_s },
+  "mp_parts"       => -> { FANCY.message.parts.map(&.content_type).inspect },
+  "mp_part_bodies" => -> { FANCY.message.parts.map(&.decoded).inspect },
+  "mp_top_ct"      => -> { FANCY.message.mime_type },
   # --- unicode body ---
   "uni_charset" => -> { UNI.message.charset },
   "uni_decoded" => -> { UNI.message.body.decoded },
@@ -123,10 +123,10 @@ CASES = {
   "att_cte"       => -> { ATT.message.attachments.map(&.content_transfer_encoding).inspect },
   "att_mime"      => -> { ATT.message.attachments.map(&.mime_type).inspect },
   # --- deliver_later (ActiveJob test adapter: enqueue, no delivery) ---
-  "dl_job_class"  => -> { BenchMailer.welcome_email("bob@example.com").deliver_later; ADAPTER.enqueued_jobs.last.job_class },
-  "dl_args"       => -> { ADAPTER.enqueued_jobs.last.arguments.inspect },
+  "dl_job_class"   => -> { BenchMailer.welcome_email("bob@example.com").deliver_later; ADAPTER.enqueued_jobs.last.job_class },
+  "dl_args"        => -> { ADAPTER.enqueued_jobs.last.arguments.inspect },
   "dl_no_delivery" => -> { ActionMailer::Base.deliveries.size.to_s },
-  "dl_scheduled"  => -> { BenchMailer.welcome_email("bob@example.com").deliver_later(wait: 5.minutes); ADAPTER.enqueued_jobs.last.scheduled_at ? "true" : "false" },
+  "dl_scheduled"   => -> { BenchMailer.welcome_email("bob@example.com").deliver_later(wait: 5.minutes); ADAPTER.enqueued_jobs.last.scheduled_at ? "true" : "false" },
   # --- parameterized .with ---
   "with_subject"        => -> { PARAM.message.subject.to_s },
   "with_body"           => -> { PARAM.message.body.decoded },
@@ -174,6 +174,10 @@ CASES = {
 }
 
 describe "action_mailer oracle (actionmailer 8.1.4 + mail 2.9.1)" do
+  # The oracle counts deliveries from a clean state; whichever spec
+  # file happens to run first shares the same Base.deliveries array.
+  before_all { ActionMailer::Base.deliveries.clear }
+
   EXPECTED.each do |id, expected|
     it id do
       block = CASES[id]?

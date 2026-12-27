@@ -26,7 +26,7 @@ describe "ActionMailer::SmtpClient" do
       while (line = client.gets("\r\n"))
         dialog << line.chomp("\r\n")
         case line
-        when /^EHLO/ then client << "250-fake\r\n250 OK\r\n"
+        when /^EHLO/                then client << "250-fake\r\n250 OK\r\n"
         when /^(MAIL FROM|RCPT TO)/ then client << "250 OK\r\n"
         when /^DATA/
           client << "354 go\r\n"
@@ -60,7 +60,7 @@ describe "ActionMailer::SmtpClient" do
     # dot-stuffing: body line starting with "." is escaped
     dialog.should contain("..LINE TWO")
     dialog.should contain(".")
-    dialog[-2].should eq(".")    # DATA terminator right before QUIT
+    dialog[-2].should eq(".") # DATA terminator right before QUIT
     dialog.last.should eq("QUIT")
     dialog.should contain("From: noreply@example.com")
     dialog.should contain("Subject: SMTP")
